@@ -77,10 +77,13 @@ with mlflow.start_run() as parent:
     mlflow.log_artifact(__file__)
 
     # Log the best model
-    mlflow.sklearn.log_model(grid_search.best_estimator_, "random_forest")
-
+    mlflow.sklearn.log_model(
+        grid_search.best_estimator_,
+        name="random_forest",
+        skops_trusted_types=["sklearn.tree._tree.Tree"]
+    )
     # Set tags
-    mlflow.set_tag("author", "Vikash Das")
+    mlflow.set_tag("author", "Harsh")
 
     print(best_params)
     print(best_score)
